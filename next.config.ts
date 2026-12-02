@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const contentSecurityPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.instructure.com; font-src 'self'; frame-ancestors 'none'; object-src 'none';";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   experimental: {
     staleTimes: {
       dynamic: 30,
