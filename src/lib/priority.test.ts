@@ -22,6 +22,10 @@ describe("scoreTaskPriority", () => {
     expect(scoreTaskPriority({ dueDate: dueIn(5), type: "assignment", now })).toBe("medium");
   });
 
+  it("marks work due at the end of the week", () => {
+    expect(scoreTaskPriority({ dueDate: dueIn(7), type: "assignment", now })).toBe("medium");
+  });
+
   it("marks later work as low", () => {
     expect(scoreTaskPriority({ dueDate: dueIn(30), type: "reading", now })).toBe("low");
   });
